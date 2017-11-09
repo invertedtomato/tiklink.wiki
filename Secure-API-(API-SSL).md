@@ -1,5 +1,4 @@
-# Secure API (API-SSL)
-## Introduction
+# Introduction
 There are two ways to connect to a router. Using **Connect** and **ConnectSecure**. Both are functionally identical, however, ConnectSecure employs a layer of security that stop evil people from doing evil things to your router. This extra security prevents someone from:
 * Seeing your communications with the router
 * Injecting additional commands into your communication, effectively being able to take control of your router
@@ -11,7 +10,7 @@ ConnectSecure can be used in two ways:
 1. Using a traditional CA-signed certificate (eg, you buy a certificate from Comodo every few years)
 2. Using public key verification (eg, like SSH)
 
-## Using a traditional CA-signed certificate
+# Using a traditional CA-signed certificate
 Personally I think that using a traditional CA_signed certificate is dumb. It costs money, and every year or so you need to replace every certificate on every router. We're an ISP, and we don't have time in our lives for that. 
 
 Because of the above, I'm not going to spend too much time discussing this topic, except to say that here's the code you need:
@@ -24,7 +23,7 @@ using (var link = Link.ConnectSecure("{router-hostname}", "{router-username}", "
 
 IF the router has a properly setup certificate that matches it's hostname, then you'll be able to connect. Huzzah.
 
-## Using public key verification
+# Using public key verification
 Rather than using a CA to sign a certificate, we create a self-signed certificate ourselves. You *could* follow the instructions in the [MikroTik Manual](https://wiki.mikrotik.com/wiki/Manual:Create_Certificates), or you could call the following method that automates the process for you:
 
 ```c#
