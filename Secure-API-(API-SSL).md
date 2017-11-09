@@ -23,7 +23,7 @@ using (var link = Link.ConnectSecure("{router-hostname}", "{router-username}", "
 
 IF the router has a properly setup certificate that matches it's hostname, then you'll be able to connect. Huzzah.
 
-# Using public key verification
+# Using public key verification (recommended)
 Rather than using a CA to sign a certificate, we create a self-signed certificate ourselves. You *could* follow the instructions in the [MikroTik Manual](https://wiki.mikrotik.com/wiki/Manual:Create_Certificates), or you could call the following method that automates the process for you:
 
 ```c#
