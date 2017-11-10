@@ -1,5 +1,6 @@
-# Querying records   !!SINGLETON
-To get a list of all of a type of a record, simply:
+# Querying records
+## Record sets
+Most records come in sets, like /ip/arp. To get a list of all of all records in a set, simply:
 ```c#
 var records = link.Ip.Arp.Query();
 ```
@@ -34,6 +35,20 @@ var arps = link.Ip.Arp.Query(
         nameof(IpArp.MacAddress)
     },
 );
+```
+
+## Single records
+A few records are loners, and there's only ever one of them. For example, consider \ip\dhcp-server\config. You can get these by:
+```c#
+var config = link.Ip.DhcpServer.Config.Get();
+```
+
+If you're only interested in certain properties, you can limit the ones returned like so:
+
+```c#
+var config = link.Ip.DhcpServer.Config.Get(new string[]{
+    nameof(IpDhcpServer.StoreLeasesDisk);
+});
 ```
 
 # Adding records
