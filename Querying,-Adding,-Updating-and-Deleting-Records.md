@@ -1,4 +1,4 @@
-# Querying records
+# Querying records   !!SINGLETON
 To get a list of all of a type of a record, simply:
 ```c#
 var records = link.Ip.Arp.Query();
@@ -36,7 +36,6 @@ var arps = link.Ip.Arp.Query(
 );
 ```
 
-
 # Adding records
 You can create a new record by:
 ```c#
@@ -46,15 +45,32 @@ link.Ip.Arp.Add(new IpArp() {
 });
 ```
 
-# Getting records
-Usually you won't know the ID of a record. But if you do, you can fetch a record by:
-
-```c#
-
-
 # Updating records
-
+```c#
+// ... get a ARP record via a Query
+arp.Address = "2.2.2.2";
+link.Ip.Arp.Update(arp);
+```
 
 # Deleting records
+```c#
+// ... get a ARP record via a Query
+arp.Address = "2.2.2.2";
+link.Ip.Arp.Update(arp);
+```
 
 # Moving records
+If the record set is ordered, like /ip/firewall/filter and /ip/firewall/nat, then you can change the order of records. The following moves `recordB` before `recordA`.
+```c#
+link.Ip.Firewall.Filter.Move(recordA, recordB);
+```
+
+The following moves `recordB` and `recordC` before `recordA`:
+```c#
+link.Ip.Firewall.Filter.Move(recordA, recordB, recordC);
+```
+
+The following moves `recordB` to the end:
+```c#
+link.Ip.Firewall.Filter.Move(null, recordB);
+```
