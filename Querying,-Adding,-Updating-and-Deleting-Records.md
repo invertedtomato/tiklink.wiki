@@ -2,38 +2,36 @@
 ## Record sets
 Most records come in sets, like /ip/arp. To get a list of all of all records in a set, simply:
 ```c#
-var records = link.Ip.Arp.Query();
+var records = link.Ip.Arp.Query(QueryModeType.Quick);
+```
+
+Some properties aren't cached in RAM and are slower to retrieve. If you want these you'll need to do a detailed query:
+```c#
+var records = link.Ip.Arp.Query(QueryModeType.Detailed);
 ```
 
 You can refine the query to return only records matching a particular filter. Here's an example to list all ARP records associated with 1.1.1.1:
 
 ```c#
 var arps = link.Ip.Arp.Query(
-    new Dictionary<string, string>() { // Include as many filters as desired
-        {nameof(IpArp.Address), "=1.1.1.1" } // Note the prefixed "="
-    }
+    QueryModeType.Detailed,
+    new QueryFilter(nameof(IpArp.Address), QueryOperationType.Equal, "1.1.1.1" )
+    // ... as many filters as you'd like
 );
 ```
 
-In the above example, you'll notice we filtered the Address with "=1.1.1.1'. Here are the valid operators that can be used in place of "=":
-
-| Operator | Function |
-|----------|----------|
-| = | Equal to |
-| > | Greater than |
-| < | Less than
+In the above example, we used an `Equal` filter. You can also use `GreaterThan` and `LessThan`.
 
 Furthermore, you can request only certain properties to be returned to further save bandwidth and improve response speeds:
 
 ```c#
 var arps = link.Ip.Arp.Query(
-    new Dictionary<string, string>() {
-        {nameof(IpArp.Address), "=1.1.1.1" } 
-    },
+    QueryModeType.Detailed,
     new string[] { // Include as many fields are desired
         nameof(IpArp.Id),
         nameof(IpArp.MacAddress)
     },
+    new QueryFilter(nameof(IpArp.Address), QueryOperationType.Equal, "1.1.1.1" )
 );
 ```
 
