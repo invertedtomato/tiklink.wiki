@@ -2,7 +2,7 @@
 ## Record sets
 Most records come in sets, like /ip/arp. To get a list of all of all records in a set, simply:
 ```c#
-var records = link.Ip.Arp.Query(QueryModeType.Quick);
+var records = link.Ip.Arp.Query(QueryModeType.Brief);
 ```
 
 Some properties aren't cached in RAM and are slower to retrieve. If you want these you'll need to do a detailed query:
