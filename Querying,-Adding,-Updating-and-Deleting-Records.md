@@ -2,19 +2,13 @@
 ## Record sets
 Most records come in sets, like /ip/arp. To get a list of all of all records in a set, simply:
 ```c#
-var records = link.Ip.Arp.Query(QueryModeType.Brief);
-```
-
-Some properties aren't cached in RAM and are slower to retrieve. If you want these you'll need to do a detailed query:
-```c#
-var records = link.Ip.Arp.Query(QueryModeType.Detail);
+var records = link.Ip.Arp.Query();
 ```
 
 You can refine the query to return only records matching a particular filter. Here's an example to list all ARP records associated with 1.1.1.1:
 
 ```c#
 var arps = link.Ip.Arp.Query(
-    QueryModeType.Detail,
     new QueryFilter(nameof(IpArp.Address), QueryOperationType.Equal, "1.1.1.1" )
     // ... as many filters as you'd like
 );
@@ -26,12 +20,13 @@ Furthermore, you can request only certain properties to be returned to further s
 
 ```c#
 var arps = link.Ip.Arp.Query(
-    QueryModeType.Detail,
     new string[] { // Include as many fields are desired
         nameof(IpArp.Id),
         nameof(IpArp.MacAddress)
     },
-    new QueryFilter(nameof(IpArp.Address), QueryOperationType.Equal, "1.1.1.1" )
+    new QueryFilter[] {
+        new QueryFilter(nameof(IpArp.Address), QueryOperationType.Equal, "1.1.1.1" )
+    }
 );
 ```
 
