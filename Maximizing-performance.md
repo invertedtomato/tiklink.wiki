@@ -9,3 +9,20 @@ var arps = link.Ip.Arp.Query(
     }
 );
 ```
+
+# Run queries in parallel
+Many MikroTik routers have 8, 16 or even 32 CPU cores. They're built to be able to handle a large number of parallel tasks. Why then call its API with one request at a time? You can choose your weapon here. Here's a dumb example of updating the comments on all static ARP entries in parallel.
+
+```c#
+var rnd = new Random();
+using (var link = Link.Connect(Credentials.Current.Host, Credentials.Current.Username, Credentials.Current.Password)) {
+    var arps = link.Ip.Arp.Query(nameof(IpArp.Id), nameof(IpArp.MacAddress), nameof(IpArp.Dynamic));
+
+    Parallel.ForEach(arps, arp => {
+        if (!arp.Dynamic) {
+            arp.Comment = arp.MacAddress + " " + rnd.Next().ToString();
+            link.Ip.Arp.Update(arp);
+        }
+    });
+}
+```
